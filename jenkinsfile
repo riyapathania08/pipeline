@@ -1,0 +1,42 @@
+pipeline {
+    agent any
+
+    stages {
+
+        stage('Clone Code') {
+            steps {
+                echo "Cloning repository..."
+                git 'https://github.com/your-username/pipeline-demo.git'
+            }
+        }
+
+        stage('Build') {
+            steps {
+                echo "Build stage..."
+            }
+        }
+
+        stage('Test') {
+            steps {
+                echo "Test stage..."
+            }
+        }
+
+        stage('Run Script') {
+            steps {
+                echo "Executing script..."
+                sh 'bash hello.sh'   // Linux
+                // bat 'hello.bat'  // Windows
+            }
+        }
+    }
+
+    post {
+        success {
+            echo "Pipeline Success!"
+        }
+        failure {
+            echo "Pipeline Failed!"
+        }
+    }
+}
